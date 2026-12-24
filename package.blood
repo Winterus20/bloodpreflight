@@ -1,0 +1,18 @@
+Package {
+    name: "bloodpreflight"
+    version: "0.1.0"
+    toolchain: "0.0.22"
+    deps: [
+        Dep {
+            name: "bloodtransport"
+            source: .Git { url: "https://github.com/Winterus20/bloodtransport.git", tag: "v0.1.0" }
+            caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler]
+        }
+    ]
+    grants: [
+        Grant { via: ["bloodtransport", "http"], caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Grant { via: ["bloodtransport", "http", "schedule"], caps: [.Clock] }
+        Grant { via: ["bloodtransport", "http", "tls"], caps: [.Fs] }
+        Grant { via: ["bloodtransport", "http", "tls.io"], caps: [.Fs, .Net] }
+    ]
+}
